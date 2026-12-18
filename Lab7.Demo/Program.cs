@@ -3,14 +3,9 @@ using Lab7.CharList;
 
 namespace Lab7.Demo
 {
-    /// <summary>
-    /// Демонстрація використання односпрямованого списку символів (варіант 1).
-    /// </summary>
+    /// <summary>Демонстрація роботи списку</summary>
     public static class Program
     {
-        /// <summary>
-        /// Точка входу програми.
-        /// </summary>
         public static void Main()
         {
             Console.OutputEncoding = Encoding.UTF8;
@@ -30,9 +25,6 @@ namespace Lab7.Demo
             DemonstrateRemoveAt(CreateList("ABCDE"));
         }
 
-        /// <summary>
-        /// Показує, що нові елементи включаються до початку списку.
-        /// </summary>
         private static void DemonstrateAddingToStart()
         {
             PrintHeader("Включення елементів до початку списку");
@@ -44,11 +36,6 @@ namespace Lab7.Demo
             }
         }
 
-        /// <summary>
-        /// Показує читання значень через foreach та за індексом.
-        /// </summary>
-        /// <param name="list">Список для читання.</param>
-        /// <param name="name">Назва списку.</param>
         private static void DemonstrateReading(SinglyLinkedCharList list, string name)
         {
             PrintHeader($"{name}: зчитування значень");
@@ -72,12 +59,6 @@ namespace Lab7.Demo
             }
         }
 
-        /// <summary>
-        /// Виконує над списком усі чотири операції варіанту з заданим символом.
-        /// </summary>
-        /// <param name="list">Список для обробки.</param>
-        /// <param name="name">Назва списку.</param>
-        /// <param name="separator">Символ, з яким виконуються операції.</param>
         private static void DemonstrateOperations(SinglyLinkedCharList list, string name, char separator)
         {
             PrintHeader($"{name}: операції з символом '{separator}'");
@@ -107,10 +88,6 @@ namespace Lab7.Demo
             Console.WriteLine($"4) Видалено елементів до '{separator}': {removed}; список: {Format(list)}");
         }
 
-        /// <summary>
-        /// Показує видалення елементів за номером.
-        /// </summary>
-        /// <param name="list">Список для обробки.</param>
         private static void DemonstrateRemoveAt(SinglyLinkedCharList list)
         {
             PrintHeader("Видалення елементу за номером");
@@ -132,12 +109,6 @@ namespace Lab7.Demo
             }
         }
 
-        /// <summary>
-        /// Створює список, що читається від голови так само, як заданий рядок.
-        /// Оскільки елементи включаються до початку, рядок обходиться з кінця.
-        /// </summary>
-        /// <param name="text">Рядок з символами для списку.</param>
-        /// <returns>Заповнений список.</returns>
         private static SinglyLinkedCharList CreateList(string text)
         {
             var list = new SinglyLinkedCharList();
@@ -149,20 +120,11 @@ namespace Lab7.Demo
             return list;
         }
 
-        /// <summary>
-        /// Формує текстове представлення списку для виведення.
-        /// </summary>
-        /// <param name="list">Список.</param>
-        /// <returns>Рядок вигляду [a, b, c].</returns>
         private static string Format(SinglyLinkedCharList list)
         {
             return $"[{string.Join(", ", list)}]";
         }
 
-        /// <summary>
-        /// Виводить заголовок блоку демонстрації.
-        /// </summary>
-        /// <param name="title">Текст заголовка.</param>
         private static void PrintHeader(string title)
         {
             Console.WriteLine();
